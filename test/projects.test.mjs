@@ -70,6 +70,7 @@ test('adds the original name to forks', async () => {
       forkOf: 'exceljs/exceljs',
       archived: false,
       marketplace: null,
+      page: null,
     },
   ]);
 });
@@ -91,6 +92,16 @@ test('keeps the homepage only when it is the VS Code Marketplace', async () => {
   assert.deepEqual(
     (await run()).map((project) => project.marketplace),
     [store, null, null, null, null, null, null],
+  );
+});
+
+test('knows the page of a project with GitHub Pages', async () => {
+  const { run } = setup({
+    [listUrl(1)]: { body: [repo('My-Tool', { has_pages: true }), repo('other', { has_pages: false })] },
+  });
+  assert.deepEqual(
+    (await run()).map((project) => project.page),
+    ['https://hardcodevibes.github.io/My-Tool/', null],
   );
 });
 

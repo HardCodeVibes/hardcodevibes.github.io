@@ -12,6 +12,7 @@ const project = (extra = {}) => ({
   forkOf: null,
   archived: false,
   marketplace: null,
+  page: null,
   ...extra,
 });
 
@@ -73,6 +74,25 @@ test('links to the VS Code Marketplace only when there is an address', () => {
   assert.ok(html.includes('href="https://marketplace.visualstudio.com/items?a=1&amp;b=2"'));
   assert.ok(html.includes('VS Code Marketplace'));
   assert.ok(!renderProjects([project()]).includes('Marketplace'));
+});
+
+test('opens the page of a project that has one', () => {
+  const html = renderProjects([
+    project({
+      page: 'https://hardcodevibes.github.io/exceljs/',
+      marketplace: 'https://marketplace.visualstudio.com/x',
+    }),
+  ]);
+  assert.match(html, /<h3[^>]*><a href="https:\/\/hardcodevibes\.github\.io\/exceljs\/">/);
+  assert.ok(html.includes(', Visit website</span>'));
+  assert.ok(html.includes('aria-hidden="true">Visit website</p>'));
+  assert.ok(html.includes('<a class="external" href="https://github.com/HardCodeVibes/exceljs">GitHub</a>'));
+  assert.ok(html.includes('VS Code Marketplace'));
+  assert.ok(!html.includes('View on GitHub'));
+});
+
+test('shows no second GitHub link without a page', () => {
+  assert.ok(!renderProjects([project()]).includes('>GitHub</a>'));
 });
 
 test('shows the product name of a project that has one', () => {

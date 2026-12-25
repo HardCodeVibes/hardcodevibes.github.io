@@ -32,6 +32,7 @@ HardCodeVibes builds new tools and picks up software that people still use but n
 - The project list is built from the public repositories of the organization. The short text of a project is its GitHub description.
 - The page must work without JavaScript. No tracking, no cookies, no requests to other servers for fonts.
 - A project whose GitHub homepage is its page in the VS Code Marketplace gets a link to it. Other homepages are not shown.
+- The card of a project with its own GitHub Pages site opens that site and has a small link to GitHub. All other cards open the repository.
 - Today there are two projects: exceljs, a fork of exceljs/exceljs, and vscode-aitoolbelt (AI ToolBelt), our first own tool. The list must also work with many projects, long names and missing descriptions.
 - Undecided: whether the site needs an Impressum.
 

@@ -13,12 +13,18 @@ function renderProject(project) {
   const { title, color, angle, rings, svg } = lookOf(project.name);
   const labels = [];
   if (project.fork) labels.push(project.forkOf ? `Fork of ${project.forkOf}` : 'Fork');
+  // The card opens the page of the project, or its repository if there is no page.
+  const action = project.page ? 'Visit website' : 'View on GitHub';
+  const links = [
+    ...(project.page ? [['GitHub', project.url]] : []),
+    ...(project.marketplace ? [['VS Code Marketplace', project.marketplace]] : []),
+  ];
 
   return [
     `<li class="project${project.archived ? ' project-archived' : ''}" style="--color:${color};--angle:${angle}deg;--x:${rings.x}%;--y:${rings.y}%;--gap:${rings.gap}rem">`,
     '  <div class="project-cover" aria-hidden="true"></div>',
     `  <div class="tile">${svg}</div>`,
-    `  <h3 class="project-name"><a href="${escapeHtml(project.url)}">${escapeHtml(title)}<span class="hidden">, View on GitHub</span></a></h3>`,
+    `  <h3 class="project-name"><a href="${escapeHtml(project.page ?? project.url)}">${escapeHtml(title)}<span class="hidden">, ${action}</span></a></h3>`,
     ...(project.description
       ? [`  <p class="project-text">${escapeHtml(project.description)}</p>`]
       : []),
@@ -30,10 +36,14 @@ function renderProject(project) {
           '  </div>',
         ]
       : []),
-    ...(project.marketplace
-      ? [`  <p class="project-store"><a class="external" href="${escapeHtml(project.marketplace)}">VS Code Marketplace</a></p>`]
+    ...(links.length > 0
+      ? [
+          '  <p class="project-store">',
+          ...links.map(([text, url]) => `    <a class="external" href="${escapeHtml(url)}">${text}</a>`),
+          '  </p>',
+        ]
       : []),
-    '  <p class="project-more" aria-hidden="true">View on GitHub</p>',
+    `  <p class="project-more" aria-hidden="true">${action}</p>`,
     '</li>',
   ].join('\n');
 }

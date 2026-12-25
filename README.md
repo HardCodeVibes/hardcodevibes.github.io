@@ -8,6 +8,8 @@ The list is built from the public repositories of the HardCodeVibes organization
 
 If the homepage of a repository on GitHub is its page in the VS Code Marketplace, the card also links there. Other homepages are not shown.
 
+A project with its own GitHub Pages site opens that site from its card, and the card shows GitHub as a small link. There is nothing to set up here: the build asks GitHub if Pages is on. All other cards open the repository.
+
 Color and icon of a card come from the project name, in `scripts/look.mjs`. To give a project its own icon, add it to `ICONS` there. With `title` the card shows the product name instead of the repository name.
 
 Archived projects come last. With more than 12 projects the cards get smaller.

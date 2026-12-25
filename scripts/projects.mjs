@@ -10,6 +10,7 @@ const PAGE_SIZE = 100;
  * @property {string | null} forkOf "owner/name" of the original, null if unknown
  * @property {boolean} archived
  * @property {string | null} marketplace page in the VS Code Marketplace, null if there is none
+ * @property {string | null} page its own page on GitHub Pages, null if there is none
  */
 
 // Other homepages stay out: the one of a fork can lead to the original project.
@@ -82,6 +83,7 @@ export async function fetchProjects({
       forkOf: details?.parent?.full_name ?? null,
       archived: repo.archived,
       marketplace: marketplaceOf(repo.homepage),
+      page: repo.has_pages ? `https://${org.toLowerCase()}.github.io/${repo.name}/` : null,
     });
   }
   return projects;

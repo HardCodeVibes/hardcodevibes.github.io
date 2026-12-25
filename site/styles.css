@@ -760,6 +760,9 @@ dd {
 .project-store {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   margin-top: 0.5rem;
   font-size: 0.9375rem;
 }
