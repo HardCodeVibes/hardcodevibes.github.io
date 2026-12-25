@@ -86,7 +86,7 @@ test('the real template has the agreed copy and loads nothing from other servers
   const css = await readFile(new URL('../site/styles.css', import.meta.url), 'utf8');
   const text = template.replace(/<[^>]+>/g, '');
   assert.ok(text.includes('We maintain forks of software that people still use.'));
-  assert.ok(text.includes('Software written with AI agents.'));
+  assert.ok(text.includes('AI agents write our changes.'));
   assert.ok(text.includes('Know a project that needs a fix? Tell us.'));
   // Safari drops the list role from lists without bullets.
   assert.match(template, /<ul class="projects" role="list">/);

@@ -166,8 +166,8 @@ dt,
 }
 
 .top-mark {
+  position: relative;
   padding-inline: 1.125rem;
-  border-right: 1px solid var(--line);
 }
 
 .top-mark svg {
@@ -175,21 +175,24 @@ dt,
   fill: var(--accent);
 }
 
+/* Next to the link box, so that focus and clicks stay on the logo while the name is hidden */
 .top-name {
+  position: absolute;
+  left: 100%;
   display: none;
+  margin-left: -0.375rem;
+  font: 700 1rem/1 var(--display);
+  font-stretch: 125%;
+}
+
+.top-plain .top-name {
+  display: block;
 }
 
 /* The name joins the logo when the title has scrolled away */
 @media (min-width: 45.01rem) {
-  .top-mark {
-    border-right: 0;
-  }
-
   .top-name {
     display: block;
-    margin-left: 0.75rem;
-    font: 700 1rem/1 var(--display);
-    font-stretch: 125%;
   }
 }
 
@@ -230,35 +233,41 @@ nav a:hover {
     view-timeline: --title;
   }
 
-  #talk {
-    view-timeline: --talk;
-  }
-
   .top-name {
     animation: appear linear both;
     animation-timeline: --title;
     animation-range: exit 0% exit 100%;
   }
 
-  #projects {
-    view-timeline: --projects;
-  }
+  /* A section counts as current while it crosses a line in the window. The line for
+     "Talk to us" is lower, because the page ends before that section reaches the top.
+     Very tall windows show most of the page at once and get no marker. */
+  @media (max-height: 72rem) {
+    #projects {
+      view-timeline: --projects;
+      view-timeline-inset: 40% 59%;
+    }
 
-  nav a[href="#projects"],
-  nav a[href="#talk"] {
-    animation: current linear;
-    animation-timeline: --projects;
-    animation-range: entry 60% exit 60%;
-  }
+    #talk {
+      view-timeline: --talk;
+      view-timeline-inset: 64% 35%;
+    }
 
-  nav a[href="#talk"] {
-    animation-timeline: --talk;
-    animation-range: contain 0% exit 100%;
+    nav a[href="#projects"],
+    nav a[href="#talk"] {
+      animation: current linear;
+      animation-timeline: --projects;
+    }
+
+    nav a[href="#talk"] {
+      animation-timeline: --talk;
+    }
   }
 }
 
 @keyframes appear {
   from {
+    visibility: hidden;
     opacity: 0;
   }
 }
@@ -319,6 +328,11 @@ nav .top-main:hover {
 @keyframes ruler {
   from {
     top: 0;
+    opacity: 0;
+  }
+
+  2% {
+    opacity: 1;
   }
 
   to {
@@ -334,8 +348,8 @@ nav .top-main:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: min(calc(100svh - var(--bar) - 4rem), 56rem);
-  padding: 9rem var(--pad);
+  min-height: min(calc(100svh - var(--bar) - 13rem), 50rem);
+  padding: 5.5rem var(--pad) 4.5rem;
   /* Not hidden: that would make the hero a scroll container and stop --title */
   overflow: clip;
   text-align: center;
@@ -403,22 +417,22 @@ nav .top-main:hover {
 
 .float {
   position: absolute;
-  width: clamp(3.25rem, 6.5vw, 5.75rem);
+  width: clamp(3.25rem, 5vw, 5.75rem);
   border-radius: 24%;
   rotate: var(--tilt, -4deg);
   animation: float 4.5s ease-out;
 }
 
-.float-1 { top: 11%; left: 7%; }
-.float-2 { top: 9%; right: 10%; --tilt: 5deg; }
-.float-3 { top: 54%; left: 3%; --tilt: 3deg; }
-.float-4 { top: 48%; right: 4%; --tilt: -3deg; }
-.float-5 { bottom: 7%; left: 20%; --tilt: 4deg; }
-.float-6 { right: 21%; bottom: 6%; --tilt: -5deg; }
+.float-1 { top: 2.5%; left: 7%; }
+.float-2 { top: 2.5%; right: 10%; --tilt: 5deg; --drift: -1.5rem; }
+.float-3 { top: 54%; left: 3%; --tilt: 3deg; --drift: 0.75rem; }
+.float-4 { top: 48%; right: 4%; --tilt: -3deg; --drift: -0.75rem; }
+.float-5 { bottom: 3%; left: 20%; --tilt: 4deg; }
+.float-6 { right: 21%; bottom: 3%; --tilt: -5deg; --drift: -1.5rem; }
 
 @keyframes float {
   from {
-    transform: translateY(1.5rem) rotate(-10deg);
+    transform: translateX(var(--drift, 1.5rem)) rotate(-6deg);
   }
 }
 
@@ -656,13 +670,6 @@ dd {
   color: var(--muted);
 }
 
-/* Above the link of the card, so that the text can be selected */
-.project-text,
-.project-labels {
-  position: relative;
-  z-index: 1;
-}
-
 .project-labels {
   display: flex;
   flex-wrap: wrap;
@@ -673,9 +680,10 @@ dd {
 
 .project-label {
   max-width: 100%;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   padding: 0.125rem 0.5rem;
   border: 1px solid var(--line);
   background: var(--sunken);
@@ -699,11 +707,8 @@ dd {
 }
 
 .project-more {
-  display: flex;
-  align-items: center;
-  min-height: 3rem;
   margin-top: auto;
-  padding-inline: 1.5rem;
+  padding: 0.85rem 1.5rem;
   border: 1px solid var(--line-strong);
   font-weight: 700;
 }
@@ -755,7 +760,6 @@ dd {
   }
 
   .project-more {
-    min-height: 0;
     padding: 0;
     border: 0;
   }
@@ -915,14 +919,14 @@ dd {
 
   .hero {
     min-height: 0;
-    padding-block: 8.5rem;
+    padding-block: 5.5rem 5rem;
   }
 
   /* Keep the text free: tiles only above and below it */
-  .float-1 { top: 2.5rem; }
-  .float-2 { top: 2rem; }
-  .float-5 { bottom: 2.5rem; }
-  .float-6 { bottom: 2rem; }
+  .float-1 { top: 1.25rem; }
+  .float-2 { top: 1rem; }
+  .float-5 { bottom: 1rem; }
+  .float-6 { bottom: 0.75rem; }
 
   /* Not display: none, which would start the motion again after turning the phone */
   .float-3,
@@ -946,10 +950,6 @@ dd {
 @media (max-width: 22.5rem) {
   nav {
     letter-spacing: 0.04em;
-  }
-
-  .top-mark {
-    border-right: 0;
   }
 }
 

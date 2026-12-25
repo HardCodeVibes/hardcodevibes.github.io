@@ -58,6 +58,8 @@ HardCodeVibes veröffentlicht Software und Fixes, die mit KI-Agenten entstanden 
 
 **Ergänzt am 2026-12-25 nach der zweiten Design-Kritik, vom Nutzer freigegeben:** Der Einstieg nennt zuerst die gepflegten Forks und direkt darunter die KI-Agenten. Die Projekte stehen vor "What we do". Neue Software wird erst wieder genannt, wenn es ein eigenes Tool gibt, an ihrer Stelle steht "Open about AI". Projekt- und Themennummern entfallen, die Abschnittsnummern bleiben. Ab 13 Projekten werden die Karten kompakt. Es gibt eine eigene 404-Seite.
 
+**Ergänzt am 2026-12-25 nach der dritten Design-Kritik, vom Nutzer freigegeben:** Unter der Hauptzeile steht "AI agents write our changes.", weil die Agenten die Änderungen schreiben und nicht das ganze Paket. Der Einstieg ist niedriger, damit der Projektname auf üblichen Größen sofort zu sehen ist. Die ganze Projektkarte ist klickbar. "Suggest a project" führt an beiden Stellen direkt zum Formular auf GitHub.
+
 ## Projektliste
 
 - Quelle: alle öffentlichen Repos der Organisation, über alle Ergebnisseiten, nach Name sortiert
