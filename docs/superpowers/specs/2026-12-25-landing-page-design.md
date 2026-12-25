@@ -1,0 +1,85 @@
+# Design: Startseite für HardCodeVibes
+
+Stand: 2026-12-25 · Status: freigegeben
+
+## Ziel und Warum
+
+https://hardcodevibes.github.io erklärt kurz, was HardCodeVibes macht, und listet alle Projekte auf.
+HardCodeVibes veröffentlicht Software und Fixes, die mit KI-Agenten entstanden sind, auch für Software, die niemand mehr pflegt.
+
+**Vom Nutzer entschieden**
+
+- Überblick und vollständige Projektliste mit kurzer Erläuterung, keine Projektdetails (die stehen in den Repos)
+- Stil (Design, Simple English) nach https://getartcraft.com/
+- die Texte klingen nicht nach Chatbot
+- die Liste entsteht automatisch per GitHub Action
+- Aufbau der Seite wie unten
+
+**Nicht in diesem Schritt**
+
+- Install-Befehle, Fix-Listen, Versionen, Statistiken
+- Blog, Suche, Tracking, Cookies
+
+**Darf nicht passieren**
+
+- Werbesprache oder Chatbot-Muster: keine Slogans wie "X, not Y", keine Gedankenstriche, keine Emojis
+- Aussagen ohne Beleg, etwa "secure" oder "production ready"
+- eine Kopie von ArtCraft: Logo, Bilder und Texte übernehmen wir nicht
+
+## Ansätze
+
+1. **Liste per GitHub Action (gewählt).** Vollständig ohne Handarbeit, lesbar ohne JavaScript. GitHub schaltet den Zeitplan nach 60 Tagen ohne Aktivität im Repo ab, dann muss er wieder eingeschaltet werden.
+2. Liste von Hand. Volle Kontrolle über die Texte, veraltet aber schnell.
+3. Liste live im Browser. Kein Build, aber leer ohne JavaScript oder bei erreichtem API-Limit.
+
+## Aufbau und Texte
+
+1. **Kopf:** HARDCODEVIBES, Links zu Projects, Discussions, GitHub
+2. **Einstieg:** "Software written with AI agents." Darunter: "We build new tools and fix old ones. The code is written with Claude Code, Codex, OpenCode, pi and others." Buttons: See projects, GitHub
+3. **01 / What we do**
+   - New software: Tools we build from scratch.
+   - Fixes: Security holes and bugs in existing software.
+   - Old projects: Software that people still use, but nobody maintains.
+4. **02 / Projects:** eine Zeile pro Projekt mit Name, Kurztext und Link zum Repo. Forks zeigen "Fork of owner/name", archivierte Projekte "Archived".
+5. **03 / Talk to us:** "Know a project that needs a fix? Tell us." Button zu https://github.com/HardCodeVibes/discussions/discussions
+6. **Fuß:** Link zur GitHub-Organisation
+
+## Aussehen
+
+- Hell: Hintergrund #f2f1ee, Schrift #101014, Akzent #2d81ff, Akzentschrift #1659c4
+- Dunkel je nach Systemeinstellung: Hintergrund #121316, Schrift #f2f1ee, Akzentschrift #74aaff
+- Archivo für Überschriften, Inter für Text, Geist Mono für Labels und Buttons. Die Schriften liegen auf der eigenen Seite, es geht keine Anfrage an Google.
+- dünne Linien, nummerierte Abschnitte, eckige Buttons, große Überschriften
+- funktioniert auf dem Handy und mit der Tastatur, mit gut lesbarem Kontrast
+
+## Projektliste
+
+- Quelle: alle öffentlichen Repos der Organisation, über alle Ergebnisseiten, nach Name sortiert
+- ausgenommen: `.github`, `discussions`, `hardcodevibes.github.io`
+- Kurztext ist die Repo-Beschreibung auf GitHub. Fehlt sie, erscheint das Projekt ohne Text, und der Build gibt eine Warnung aus.
+- pro Fork eine weitere Abfrage für den Namen des Originals
+- alle Texte von GitHub werden vor dem Einsetzen in das HTML escaped
+- bei einem API-Fehler bricht der Build ab, und die bisherige Seite bleibt online
+
+## Build und Veröffentlichung
+
+- ein Node.js-Skript ohne npm-Abhängigkeiten füllt eine HTML-Vorlage
+- ein Workflow läuft bei Push auf `main`, einmal täglich und auf Knopfdruck: testen, bauen, auf GitHub Pages veröffentlichen
+- veröffentlicht wird nur das Build-Ergebnis, nicht `docs/`
+- alle GitHub Actions sind auf den vollen Commit-SHA gepinnt, wie bei exceljs
+- Tests mit dem Test-Runner von Node.js: Ausnahmen, Sortierung, mehrere Ergebnisseiten, Forks, fehlende Beschreibung, Escaping, API-Fehler
+
+## Org-Profil
+
+Das Repo `.github` bekommt `profile/README.md` mit dem Einstiegstext und einem Link zur Seite.
+
+## Macht der Nutzer selbst
+
+- öffentliches Repo `hardcodevibes.github.io` anlegen, committen und pushen (alle schreibenden Git-Befehle)
+- Settings > Pages > Source auf "GitHub Actions" stellen
+- Beschreibung von exceljs auf GitHub ersetzen (heute "Excel Workbook Manager")
+- entscheiden, ob die Seite ein Impressum braucht
+
+## Offen für die Umsetzung
+
+Genaue Abstände und Schriftgrößen, Dateinamen, Uhrzeit des täglichen Laufs.
