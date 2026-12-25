@@ -45,12 +45,20 @@ function pattern(seed) {
   return `<path fill="#101014" d="${path || 'M20 20h24v24h-24z'}"/>`;
 }
 
+// Mixes a color with white, so that the same base color comes in three shades.
+function lighten(hex, share) {
+  const parts = hex.match(/[0-9a-f]{2}/g).map((part) => parseInt(part, 16));
+  return `#${parts
+    .map((part) => Math.round(part + (255 - part) * share).toString(16).padStart(2, '0'))
+    .join('')}`;
+}
+
 /** @returns {{ color: string, angle: number, rings: { x: number, y: number, gap: number }, svg: string }} */
 export function lookOf(name) {
   const seed = hash(name.toLowerCase());
   const own = Object.hasOwn(ICONS, name) ? ICONS[name] : null;
   return {
-    color: own?.color ?? COLORS[seed % COLORS.length],
+    color: own?.color ?? lighten(COLORS[seed % COLORS.length], ((seed >>> 20) % 3) * 0.16),
     angle: (seed >>> 8) % 180,
     // Center (in percent) and distance (in rem) of the rings on the cover
     rings: { x: (seed >>> 4) % 101, y: seed & 1 ? 120 : -20, gap: 1 + ((seed >>> 12) % 5) / 4 },

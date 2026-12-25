@@ -9,7 +9,6 @@ const PAGE_SIZE = 100;
  * @property {boolean} fork
  * @property {string | null} forkOf "owner/name" of the original, null if unknown
  * @property {boolean} archived
- * @property {string[]} topics
  */
 
 /**
@@ -75,7 +74,6 @@ export async function fetchProjects({
       fork: repo.fork,
       forkOf: details?.parent?.full_name ?? null,
       archived: repo.archived,
-      topics: repo.topics ?? [],
     });
   }
   return projects;

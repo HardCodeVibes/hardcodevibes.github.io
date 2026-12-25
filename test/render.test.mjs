@@ -47,12 +47,6 @@ test('marks archived projects', () => {
   assert.ok(!renderProjects([project()]).includes('project-archived'));
 });
 
-test('shows the kind of a project from its GitHub topic', () => {
-  const html = renderProjects([project({ topics: ['excel', 'old-project'] })]);
-  assert.ok(html.includes('>Old project<'));
-  assert.ok(!html.includes('>excel<'));
-});
-
 test('shows the number of projects only for a longer list', () => {
   const page = (count) =>
     renderPage('<!-- count --><!-- projects -->', Array.from({ length: count }, () => project()));
@@ -70,12 +64,6 @@ test('shows no label for a normal project', () => {
 
 test('leaves out the text element when there is no description', () => {
   assert.ok(!renderProjects([project({ description: '' })]).includes('project-text'));
-});
-
-test('numbers the cards', () => {
-  const html = renderProjects([project(), project({ name: 'other' })]);
-  assert.ok(html.includes('>01<'));
-  assert.ok(html.includes('>02<'));
 });
 
 test('keeps color and icon of a project when others are added', () => {
@@ -97,6 +85,7 @@ test('the real template has the agreed copy and loads nothing from other servers
   const template = await readFile(new URL('../site/template.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../site/styles.css', import.meta.url), 'utf8');
   const text = template.replace(/<[^>]+>/g, '');
+  assert.ok(text.includes('We maintain forks of software that people still use.'));
   assert.ok(text.includes('Software written with AI agents.'));
   assert.ok(text.includes('Know a project that needs a fix? Tell us.'));
   // Safari drops the list role from lists without bullets.

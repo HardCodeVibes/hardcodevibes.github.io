@@ -8,7 +8,7 @@ The list is built from the public repositories of the HardCodeVibes organization
 
 Color and icon of a card come from the project name, in `scripts/look.mjs`. To give a project its own icon, add it to `ICONS` there.
 
-Archived projects come last. To show which part of "What we do" a project belongs to, give its repository one of these GitHub topics: `old-project`, `fix` or `new-software`.
+Archived projects come last. With more than 12 projects the cards get smaller.
 
 ## Build
 

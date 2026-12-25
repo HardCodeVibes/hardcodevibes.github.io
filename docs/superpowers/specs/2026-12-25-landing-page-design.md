@@ -56,6 +56,8 @@ HardCodeVibes veröffentlicht Software und Fixes, die mit KI-Agenten entstanden 
 
 **Ergänzt am 2026-12-25 nach der Design-Kritik:** Der Stil nach ArtCraft bleibt. Neu ist das Logo, ein Reparatur-Anhänger mit H. Alte Projekte und Fixes stehen vor neuer Software, der Button heißt "Suggest a project", ein einzelnes Projekt füllt die ganze Reihe, die Bewegung endet nach fünf Sekunden, und es gibt ein Vorschaubild für geteilte Links.
 
+**Ergänzt am 2026-12-25 nach der zweiten Design-Kritik, vom Nutzer freigegeben:** Der Einstieg nennt zuerst die gepflegten Forks und direkt darunter die KI-Agenten. Die Projekte stehen vor "What we do". Neue Software wird erst wieder genannt, wenn es ein eigenes Tool gibt, an ihrer Stelle steht "Open about AI". Projekt- und Themennummern entfallen, die Abschnittsnummern bleiben. Ab 13 Projekten werden die Karten kompakt. Es gibt eine eigene 404-Seite.
+
 ## Projektliste
 
 - Quelle: alle öffentlichen Repos der Organisation, über alle Ergebnisseiten, nach Name sortiert

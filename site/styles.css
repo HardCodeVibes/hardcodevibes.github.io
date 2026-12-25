@@ -118,8 +118,6 @@ a {
 nav,
 .bar,
 .button,
-.topic-top,
-.project-number,
 .project-label,
 .project-more,
 .bottom {
@@ -149,14 +147,16 @@ dt,
   top: 0;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  height: var(--bar);
+  min-height: var(--bar);
   border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
 
 .top a {
   display: flex;
+  min-height: calc(var(--bar) - 1px);
   align-items: center;
   text-decoration: none;
 }
@@ -175,8 +175,27 @@ dt,
   fill: var(--accent);
 }
 
+.top-name {
+  display: none;
+}
+
+/* The name joins the logo when the title has scrolled away */
+@media (min-width: 45.01rem) {
+  .top-mark {
+    border-right: 0;
+  }
+
+  .top-name {
+    display: block;
+    margin-left: 0.75rem;
+    font: 700 1rem/1 var(--display);
+    font-stretch: 125%;
+  }
+}
+
 nav {
   display: flex;
+  flex-wrap: wrap;
 }
 
 nav a {
@@ -189,32 +208,58 @@ nav a:hover {
   color: var(--ink);
 }
 
-/* Links that leave the page. The header has no room for the arrow on phones. */
+/* Links that leave the page. The header has no room for the arrow on small phones. */
 .external::after {
   content: "\2197" / "";
   margin-left: 0.5em;
 }
 
-@media (max-width: 45rem) {
+@media (max-width: 22.5rem) {
   nav .external::after {
     content: none;
   }
 }
 
-/* Marks "Projects" in the header while that section is on screen */
+/* Marks the section on screen in the header */
 @supports (timeline-scope: --projects) {
   body {
-    timeline-scope: --projects;
+    timeline-scope: --title, --projects, --talk;
+  }
+
+  .hero h1 {
+    view-timeline: --title;
+  }
+
+  #talk {
+    view-timeline: --talk;
+  }
+
+  .top-name {
+    animation: appear linear both;
+    animation-timeline: --title;
+    animation-range: exit 0% exit 100%;
   }
 
   #projects {
     view-timeline: --projects;
   }
 
-  nav a[href="#projects"] {
+  nav a[href="#projects"],
+  nav a[href="#talk"] {
     animation: current linear;
     animation-timeline: --projects;
     animation-range: entry 60% exit 60%;
+  }
+
+  nav a[href="#talk"] {
+    animation-timeline: --talk;
+    animation-range: contain 0% exit 100%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
@@ -231,6 +276,10 @@ nav .top-main:hover {
   background: var(--ink);
   color: var(--bg);
   font-weight: 700;
+}
+
+nav .top-main:hover {
+  background: var(--accent-ink);
 }
 
 /* Ruler on the right edge. The marker follows the scroll position. */
@@ -287,7 +336,8 @@ nav .top-main:hover {
   justify-content: center;
   min-height: min(calc(100svh - var(--bar) - 4rem), 56rem);
   padding: 9rem var(--pad);
-  overflow: hidden;
+  /* Not hidden: that would make the hero a scroll container and stop --title */
+  overflow: clip;
   text-align: center;
 }
 
@@ -321,7 +371,7 @@ nav .top-main:hover {
 
 .glow-1 {
   stroke: #2d81ff;
-  stroke-dashoffset: -58;
+  stroke-dashoffset: -59.6;
 }
 
 .glow-2 {
@@ -373,7 +423,7 @@ nav .top-main:hover {
 }
 
 h1 {
-  font-size: clamp(1.375rem, 7.7vw, 6.75rem);
+  font-size: min(7.7vw, 6.75rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -383,7 +433,9 @@ h1 {
 }
 
 .tagline {
+  max-width: 24em;
   margin-top: 1.5rem;
+  text-wrap: balance;
   font-size: clamp(1.375rem, 3.4vw, 2.375rem);
 }
 
@@ -413,8 +465,12 @@ h1 {
   text-decoration: none;
 }
 
-.button-main,
 .button:hover {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+
+.button-main {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);
@@ -423,6 +479,7 @@ h1 {
 .button-main:hover {
   border-color: var(--accent-ink);
   background: var(--accent-ink);
+  color: var(--bg);
 }
 
 /* Section bars run across the whole window, with small crosses on the frame */
@@ -477,18 +534,10 @@ h1 {
   border-left: 1px solid var(--line);
 }
 
-.topic-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.75rem;
-  color: var(--muted);
-  font-stretch: normal;
-  font-weight: 400;
-}
-
-.topic-top svg {
+.topic-icon {
+  display: block;
   width: 2.75rem;
+  margin-bottom: 1.75rem;
   padding: 0.625rem;
   border: 1px solid var(--line);
   fill: none;
@@ -514,6 +563,8 @@ dd {
   flex-wrap: wrap;
   gap: 1px;
   overflow: hidden;
+  /* Shows through the gaps as the lines between the cards */
+  background: var(--line);
 }
 
 .projects {
@@ -525,10 +576,10 @@ dd {
 .shelf-rest {
   flex: 0 0 calc((100% - 2px) / 3);
   min-width: 0;
-  outline: 1px solid var(--line);
 }
 
 .project {
+  background: var(--bg);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -544,14 +595,6 @@ dd {
     linear-gradient(var(--line) 1px, transparent 1px) center / 2rem 2rem,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 2rem 2rem,
     var(--sunken);
-}
-
-.project-number {
-  margin-block: 0.75rem;
-  padding: 0.125rem 0.5rem;
-  background: var(--color);
-  color: #101014;
-  font-weight: 700;
 }
 
 .project-cover {
@@ -573,6 +616,10 @@ dd {
 }
 
 .project-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
   max-width: 100%;
   margin-top: 1.5rem;
   font-size: 1.75rem;
@@ -609,6 +656,13 @@ dd {
   color: var(--muted);
 }
 
+/* Above the link of the card, so that the text can be selected */
+.project-text,
+.project-labels {
+  position: relative;
+  z-index: 1;
+}
+
 .project-labels {
   display: flex;
   flex-wrap: wrap;
@@ -619,6 +673,9 @@ dd {
 
 .project-label {
   max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 0.125rem 0.5rem;
   border: 1px solid var(--line);
   background: var(--sunken);
@@ -637,17 +694,71 @@ dd {
   filter: grayscale(0.85);
 }
 
+.project > :nth-last-child(2) {
+  margin-bottom: 1.75rem;
+}
+
 .project-more {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
   margin-top: auto;
-  padding-top: 1.75rem;
+  padding-inline: 1.5rem;
+  border: 1px solid var(--line-strong);
+  font-weight: 700;
 }
 
 .project-more::after {
-  content: " \2197";
+  content: "\2197";
+  margin-left: 0.5em;
 }
 
 .project:hover .project-more {
+  border-color: var(--accent-ink);
   color: var(--accent-ink);
+}
+
+.project:only-child .project-more {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.project:only-child:hover .project-more {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+}
+
+/* A long list gets small cards without covers */
+.projects:has(> :nth-child(13)) {
+  .project {
+    padding-top: var(--pad);
+  }
+
+  .project-cover {
+    display: none;
+  }
+
+  .tile {
+    width: 3rem;
+    margin-top: 0;
+    border-radius: 24%;
+  }
+
+  .project-name {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .project-text {
+    -webkit-line-clamp: 2;
+  }
+
+  .project-more {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+  }
 }
 
 /* A full last row needs no pattern */
@@ -663,16 +774,16 @@ dd {
   }
 }
 
-/* A single project fills the row: cover on the left, text on the right */
+/* A single project fills the row: icon on the cover, text on the right */
 @media (min-width: 45.01rem) {
   .project:only-child {
     display: grid;
     flex-basis: 100%;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: repeat(3, auto) 1fr;
     column-gap: var(--pad);
     justify-items: start;
-    min-height: 24rem;
+    min-height: 22rem;
     padding: 0 var(--pad) 0 0;
   }
 
@@ -688,23 +799,23 @@ dd {
     margin: 0;
   }
 
-  .project:only-child .project-number {
-    z-index: 1;
-    grid-area: 1 / 1;
-    align-self: start;
-    margin: var(--pad);
-    background: var(--bg);
-    color: var(--ink);
+  .project:only-child .tile {
+    grid-area: 1 / 1 / -1 / 2;
+    place-self: center;
+    width: 8rem;
+    margin: 0;
+    border-radius: 24%;
+    box-shadow: 0 1rem 2rem -0.5rem #10101480;
   }
 
-  .project:only-child .tile {
-    grid-row: 1;
+  .project:only-child .project-name {
     margin-top: var(--pad);
+    font-size: 2.5rem;
   }
 
   .project:only-child .project-more {
     align-self: end;
-    padding-bottom: var(--pad);
+    margin-bottom: var(--pad);
   }
 
   .projects:has(> :only-child) + .shelf-rest {
@@ -732,6 +843,27 @@ dd {
   font-size: 0.9375rem;
 }
 
+.note .external::after {
+  margin-left: 0.15em;
+}
+
+/* Page not found */
+
+.missing {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: calc(100svh - var(--bar));
+  padding: 3rem var(--pad);
+  text-align: center;
+}
+
+.missing .big {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
 .bottom {
   padding: 0.75rem var(--pad);
   border-top: 1px solid var(--line);
@@ -739,7 +871,7 @@ dd {
 
 .bottom a {
   display: inline-block;
-  padding-block: 0.75rem;
+  padding-block: 0.875rem;
   color: var(--muted);
   text-decoration: none;
 }
@@ -777,6 +909,10 @@ dd {
     height: 6rem;
   }
 
+  .project-name {
+    font-size: 1.5rem;
+  }
+
   .hero {
     min-height: 0;
     padding-block: 8.5rem;
@@ -788,9 +924,10 @@ dd {
   .float-5 { bottom: 2.5rem; }
   .float-6 { bottom: 2rem; }
 
+  /* Not display: none, which would start the motion again after turning the phone */
   .float-3,
   .float-4 {
-    display: none;
+    visibility: hidden;
   }
 }
 
@@ -798,17 +935,28 @@ dd {
 @media (max-height: 35rem) {
   .hero {
     min-height: 0;
-    padding-block: 3rem;
+    padding-block: 1.25rem;
   }
 
   .float {
-    display: none;
+    visibility: hidden;
   }
 }
 
 @media (max-width: 22.5rem) {
   nav {
     letter-spacing: 0.04em;
+  }
+
+  .top-mark {
+    border-right: 0;
+  }
+}
+
+/* Very large text: the header wraps and must not cover the page */
+@media (max-width: 16rem) {
+  .top {
+    position: static;
   }
 }
 
