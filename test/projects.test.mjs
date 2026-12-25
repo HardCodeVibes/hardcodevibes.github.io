@@ -69,8 +69,29 @@ test('adds the original name to forks', async () => {
       fork: true,
       forkOf: 'exceljs/exceljs',
       archived: false,
+      marketplace: null,
     },
   ]);
+});
+
+test('keeps the homepage only when it is the VS Code Marketplace', async () => {
+  const store = 'https://marketplace.visualstudio.com/items?itemName=mkloubert.vscode-aitoolbelt';
+  const homepages = [
+    store,
+    'https://github.com/exceljs/exceljs',
+    'http://marketplace.visualstudio.com/items?itemName=a.b',
+    'https://marketplace.visualstudio.com.example.org/',
+    'not an address',
+    '',
+    null,
+  ];
+  const { run } = setup({
+    [listUrl(1)]: { body: homepages.map((homepage, index) => repo(`p${index}`, { homepage })) },
+  });
+  assert.deepEqual(
+    (await run()).map((project) => project.marketplace),
+    [store, null, null, null, null, null, null],
+  );
 });
 
 test('keeps a fork whose original is gone', async () => {

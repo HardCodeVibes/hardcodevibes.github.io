@@ -9,7 +9,14 @@ const PAGE_SIZE = 100;
  * @property {boolean} fork
  * @property {string | null} forkOf "owner/name" of the original, null if unknown
  * @property {boolean} archived
+ * @property {string | null} marketplace page in the VS Code Marketplace, null if there is none
  */
+
+// Other homepages stay out: the one of a fork can lead to the original project.
+function marketplaceOf(homepage) {
+  const url = URL.parse(homepage ?? '');
+  return url?.protocol === 'https:' && url.host === 'marketplace.visualstudio.com' ? url.href : null;
+}
 
 /**
  * Reads all public repositories of an organization, sorted by name, archived ones last.
@@ -74,6 +81,7 @@ export async function fetchProjects({
       fork: repo.fork,
       forkOf: details?.parent?.full_name ?? null,
       archived: repo.archived,
+      marketplace: marketplaceOf(repo.homepage),
     });
   }
   return projects;

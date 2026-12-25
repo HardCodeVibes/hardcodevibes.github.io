@@ -6,7 +6,9 @@ The website of HardCodeVibes: https://hardcodevibes.github.io
 
 The list is built from the public repositories of the HardCodeVibes organization. The short text of a project is its description on GitHub, so change it there. Say what the project does and, for a fork, what is different from the original. Repositories that are not projects are left out with `EXCLUDE` in `scripts/build.mjs`.
 
-Color and icon of a card come from the project name, in `scripts/look.mjs`. To give a project its own icon, add it to `ICONS` there.
+If the homepage of a repository on GitHub is its page in the VS Code Marketplace, the card also links there. Other homepages are not shown.
+
+Color and icon of a card come from the project name, in `scripts/look.mjs`. To give a project its own icon, add it to `ICONS` there. With `title` the card shows the product name instead of the repository name.
 
 Archived projects come last. With more than 12 projects the cards get smaller.
 

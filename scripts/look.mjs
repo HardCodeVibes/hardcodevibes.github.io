@@ -13,10 +13,16 @@ const COLORS = [
 ];
 
 // Hand-drawn icons for projects that have one. All others get a pattern.
+// The title is the product name, if it is not the name of the repository.
 const ICONS = {
   exceljs: {
     color: '#1fae62',
     svg: '<path fill="#f2f1ee" d="M12 9h30l10 10v36H12z"/><path fill="none" stroke="#101014" stroke-width="3" d="M12 9h30l10 10v36H12zM42 9v10h10M19 28h26v20H19zM19 35h26M19 41.5h26M28 28v20M37 28v20"/><path fill="#101014" d="M28 35h9v6.5h-9z"/>',
+  },
+  'vscode-aitoolbelt': {
+    title: 'AI ToolBelt',
+    color: '#2d81ff',
+    svg: '<path fill="#f2f1ee" stroke="#101014" stroke-width="3" stroke-linejoin="round" d="M18 8h8v12h-8zM38 31V21a7.5 7.5 0 0 1-3-12v6h10V9a7.5 7.5 0 0 1-3 12v10z"/><path fill="none" stroke="#101014" stroke-width="3" d="M22 20v11"/><path fill="#101014" d="M4 29h56v9H4z"/><path fill="#f2f1ee" stroke="#101014" stroke-width="3" stroke-linejoin="round" d="M13 31h38v19a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z"/><path fill="none" stroke="#101014" stroke-width="3" d="m28 37-6 6 6 6M36 37l6 6-6 6"/>',
   },
 };
 
@@ -53,11 +59,12 @@ function lighten(hex, share) {
     .join('')}`;
 }
 
-/** @returns {{ color: string, angle: number, rings: { x: number, y: number, gap: number }, svg: string }} */
+/** @returns {{ title: string, color: string, angle: number, rings: { x: number, y: number, gap: number }, svg: string }} */
 export function lookOf(name) {
   const seed = hash(name.toLowerCase());
   const own = Object.hasOwn(ICONS, name) ? ICONS[name] : null;
   return {
+    title: own?.title ?? name,
     color: own?.color ?? lighten(COLORS[seed % COLORS.length], ((seed >>> 20) % 3) * 0.16),
     angle: (seed >>> 8) % 180,
     // Center (in percent) and distance (in rem) of the rings on the cover

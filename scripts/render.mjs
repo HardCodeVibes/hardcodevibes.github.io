@@ -10,7 +10,7 @@ export function escapeHtml(text) {
 }
 
 function renderProject(project) {
-  const { color, angle, rings, svg } = lookOf(project.name);
+  const { title, color, angle, rings, svg } = lookOf(project.name);
   const labels = [];
   if (project.fork) labels.push(project.forkOf ? `Fork of ${project.forkOf}` : 'Fork');
 
@@ -18,7 +18,7 @@ function renderProject(project) {
     `<li class="project${project.archived ? ' project-archived' : ''}" style="--color:${color};--angle:${angle}deg;--x:${rings.x}%;--y:${rings.y}%;--gap:${rings.gap}rem">`,
     '  <div class="project-cover" aria-hidden="true"></div>',
     `  <div class="tile">${svg}</div>`,
-    `  <h3 class="project-name"><a href="${escapeHtml(project.url)}">${escapeHtml(project.name)}<span class="hidden"> on GitHub</span></a></h3>`,
+    `  <h3 class="project-name"><a href="${escapeHtml(project.url)}">${escapeHtml(title)}<span class="hidden">, View on GitHub</span></a></h3>`,
     ...(project.description
       ? [`  <p class="project-text">${escapeHtml(project.description)}</p>`]
       : []),
@@ -29,6 +29,9 @@ function renderProject(project) {
           ...labels.map((label) => `    <p class="project-label">${escapeHtml(label)}</p>`),
           '  </div>',
         ]
+      : []),
+    ...(project.marketplace
+      ? [`  <p class="project-store"><a class="external" href="${escapeHtml(project.marketplace)}">VS Code Marketplace</a></p>`]
       : []),
     '  <p class="project-more" aria-hidden="true">View on GitHub</p>',
     '</li>',

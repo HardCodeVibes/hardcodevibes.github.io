@@ -60,6 +60,15 @@ HardCodeVibes veröffentlicht Software und Fixes, die mit KI-Agenten entstanden 
 
 **Ergänzt am 2026-12-25 nach der dritten Design-Kritik, vom Nutzer freigegeben:** Unter der Hauptzeile steht "AI agents write our changes.", weil die Agenten die Änderungen schreiben und nicht das ganze Paket. Der Einstieg ist niedriger, damit der Projektname auf üblichen Größen sofort zu sehen ist. Die ganze Projektkarte ist klickbar. "Suggest a project" führt an beiden Stellen direkt zum Formular auf GitHub.
 
+**Ergänzt am 2026-12-25, AI ToolBelt ist das erste eigene Tool:** Die Hauptzeile heißt "We build new tools and fix old ones.", Seitentitel, Meta-Texte und Vorschaubild passen dazu. "What we do" bekommt den Punkt "Our own tools". AI ToolBelt bekommt ein eigenes Icon. Die Karte zeigt zusätzlich einen Link "VS Code Marketplace", wenn die Homepage des Repos auf GitHub dorthin zeigt. Andere Homepages erscheinen nicht, weil die von exceljs zum Original führt.
+Ansätze für die Hauptzeile: Forks zuerst (nah am alten Profil, länger), beides gleichwertig (kurz, vom Nutzer gewählt), Hauptzeile behalten (passt nicht zum zweiten Projekt). Die langfristige Pflege der Forks steht weiter unter "What we do".
+
+**Ergänzt am 2026-12-25 nach der vierten Design-Kritik, vom Nutzer freigegeben:** Die Karte zeigt den Produktnamen "AI ToolBelt" (`title` in `scripts/look.mjs`). "Maintained forks" sagt, dass wir Software übernehmen, die niemand mehr pflegt. "Open about AI" trennt Forks (Agenten schreiben unsere Änderungen) und eigene Tools (Agenten schreiben den Code). Die Farbflächen der Karten sind niedriger, damit der Projektname auf dem Desktop sofort zu sehen ist. Zwei Projekte teilen sich die Reihe. "What we do" steht auf breiten Fenstern im Menü.
+
+**Ergänzt am 2026-12-25 nach der fünften Design-Kritik, vom Nutzer freigegeben:** Unter der Hauptzeile steht das Problem der Besucher statt der Liste der KI-Werkzeuge. "Security first" nennt das Ergebnis bei exceljs. "Our own tools" sagt, was AI ToolBelt tut. "What we do" steht ab 48rem im Menü. Im Fuß steht kein Name (Entscheidung des Nutzers).
+
+**Ergänzt am 2026-12-25 nach der sechsten Design-Kritik, vom Nutzer freigegeben:** "Maintained forks" nennt exceljs. Der Titel ist im Kontrastmodus lesbar. Der Button "Suggest a project" und das Menü auf dem Handy bleiben, wie sie sind.
+
 ## Projektliste
 
 - Quelle: alle öffentlichen Repos der Organisation, über alle Ergebnisseiten, nach Name sortiert

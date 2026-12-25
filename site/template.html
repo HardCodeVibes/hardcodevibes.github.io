@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HardCodeVibes: maintained forks of old software</title>
-  <meta name="description" content="We maintain forks of software that people still use. AI agents write our changes.">
+  <title>HardCodeVibes: new tools and maintained forks</title>
+  <meta name="description" content="We build new tools and fix old ones. AI agents write our code.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:title" content="HardCodeVibes">
-  <meta property="og:description" content="We maintain forks of software that people still use. AI agents write our changes.">
+  <meta property="og:description" content="We build new tools and fix old ones. AI agents write our code.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hardcodevibes.github.io/">
   <meta property="og:image" content="https://hardcodevibes.github.io/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="HardCodeVibes. We maintain forks of software that people still use.">
+  <meta property="og:image:alt" content="HardCodeVibes. We build new tools and fix old ones.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,6 +26,7 @@
     <a class="top-mark" href="/" aria-label="HardCodeVibes, start page"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8.5 1h7L22 7.5V23H2V7.5zM12 2.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM6 9.5h4v3.6h4V9.5h4v11h-4v-3.8h-4v3.8H6z"/></svg><span class="top-name">HardCodeVibes</span></a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
+      <a class="top-wide" href="#what-we-do">What we do</a>
       <a href="#talk">Talk to us</a>
       <a class="top-main external" href="https://github.com/HardCodeVibes">GitHub</a>
     </nav>
@@ -55,8 +56,8 @@
         <div class="tile float float-6" style="--color:#f0569a"><svg viewBox="0 0 64 64"><path fill="none" stroke="#101014" stroke-width="5" d="M25 12c-8 0-7 4-7 10s-2 10-7 10c5 0 7 4 7 10s-1 10 7 10M39 12c8 0 7 4 7 10s2 10 7 10c-5 0-7 4-7 10s1 10-7 10"/></svg></div>
       </div>
       <h1>HardCodeVibes</h1>
-      <p class="tagline">We maintain forks of software that people <span class="accent">still use</span>.</p>
-      <p class="lead">AI agents write our changes. We use Claude Code, Codex, OpenCode, the pi coding agent and others.</p>
+      <p class="tagline">We build new tools and <span class="accent">fix old ones</span>.</p>
+      <p class="lead">AI agents write our code. We take over packages that people still use but nobody maintains.</p>
       <p class="buttons">
         <a class="button button-main" href="#projects">See projects</a>
         <a class="button external" href="https://github.com/HardCodeVibes/discussions/discussions/new/choose">Suggest a project<span class="hidden"> on GitHub</span></a>
@@ -77,16 +78,20 @@
       <h2 class="bar" id="what-we-do-title"><span class="number" aria-hidden="true">02 /</span> What we do</h2>
       <dl class="topics">
         <div>
+          <dt><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4zM9 9V5h6v4M4 14h16M12 12v4"/></svg>Our own tools</dt>
+          <dd>Our first one is AI ToolBelt. It runs Claude Code, opencode and pi in Docker, inside VS Code.</dd>
+        </div>
+        <div>
           <dt><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM17 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 8v8M17 9c0 5-10 3-10 7"/></svg>Maintained forks</dt>
-          <dd>We plan to maintain each fork for the long term.</dd>
+          <dd>Our first one is exceljs. We plan to maintain each fork for the long term.</dd>
         </div>
         <div>
           <dt><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-2.5 0-4 2.2-4 5.5S9.5 19 12 19s4-2.2 4-5.5S14.5 8 12 8zM12 8v11M8.5 11 5 9M8 14H4M8.5 17 5 19M15.5 11 19 9M16 14h4M15.5 17l3.5 2M10 8.5 8 5M14 8.5 16 5"/></svg>Security first</dt>
-          <dd>We fix known security problems first and pin dependencies to exact versions.</dd>
+          <dd>We fix known security problems first and pin dependencies to exact versions. In exceljs, we fixed the high and critical findings of npm audit.</dd>
         </div>
         <div>
           <dt><svg class="topic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 7 5 5-5 5M12 17h7"/></svg>Open about AI</dt>
-          <dd>AI agents write our changes. The code is public, so you can check it.</dd>
+          <dd>In forks, AI agents write our changes. In our own tools, they write the code. All of it is public, so you can check it.</dd>
         </div>
       </dl>
     </section>
@@ -94,7 +99,7 @@
     <section class="frame" id="talk" aria-labelledby="talk-title">
       <h2 class="bar" id="talk-title"><span class="number" aria-hidden="true">03 /</span> Talk to us</h2>
       <div class="talk">
-        <p class="big">Know a project that needs a <span class="accent">fix</span>? Tell us.</p>
+        <p class="big">Know a project that needs a <span class="accent">fix</span>, or a tool that is <span class="accent">missing</span>? Tell us.</p>
         <p class="buttons">
           <a class="button button-main external" href="https://github.com/HardCodeVibes/discussions/discussions/new/choose">Suggest a project<span class="hidden"> on GitHub</span></a>
         </p>

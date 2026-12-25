@@ -19,7 +19,7 @@ HardCodeVibes publishes new software and maintained forks of old software. The w
 
 ## Positioning
 
-HardCodeVibes picks up software that people still use but nobody maintains. Security problems come first, the projects are meant to be maintained for the long term, and the page says openly that AI agents write the code.
+HardCodeVibes builds new tools and picks up software that people still use but nobody maintains. Both count the same. Security problems come first, the forks are meant to be maintained for the long term, and the page says openly that AI agents write the code.
 
 ## Operating Context
 
@@ -31,7 +31,8 @@ HardCodeVibes picks up software that people still use but nobody maintains. Secu
 - Static page, built by a Node.js script without npm dependencies, published with GitHub Pages.
 - The project list is built from the public repositories of the organization. The short text of a project is its GitHub description.
 - The page must work without JavaScript. No tracking, no cookies, no requests to other servers for fonts.
-- Today there is one project: exceljs, a fork of exceljs/exceljs. The list must also work with many projects, long names and missing descriptions.
+- A project whose GitHub homepage is its page in the VS Code Marketplace gets a link to it. Other homepages are not shown.
+- Today there are two projects: exceljs, a fork of exceljs/exceljs, and vscode-aitoolbelt (AI ToolBelt), our first own tool. The list must also work with many projects, long names and missing descriptions.
 - Undecided: whether the site needs an Impressum.
 
 ## Brand Commitments
@@ -44,7 +45,8 @@ HardCodeVibes picks up software that people still use but nobody maintains. Secu
 ## Evidence on Hand
 
 - exceljs fork, version 5.0.0-rc0: high and critical npm audit findings fixed, all dependencies pinned to exact versions.
-- Not available, do not invent: users, download numbers, testimonials, a finished new tool of our own, a claim that a human reviews every change, claims such as "secure" or "production ready".
+- AI ToolBelt, version 1.0.0: a VS Code extension in the VS Code Marketplace, MIT license. It runs Claude Code, opencode and pi in Docker.
+- Not available, do not invent: users, download numbers, testimonials, a claim that a human reviews every change, claims such as "secure" or "production ready".
 
 ## Product Principles
 

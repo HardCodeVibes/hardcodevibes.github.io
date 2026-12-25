@@ -11,6 +11,7 @@ const project = (extra = {}) => ({
   fork: false,
   forkOf: null,
   archived: false,
+  marketplace: null,
   ...extra,
 });
 
@@ -18,6 +19,11 @@ test('links each project to its repository', () => {
   const html = renderProjects([project()]);
   assert.ok(html.includes('href="https://github.com/HardCodeVibes/exceljs"'));
   assert.ok(html.includes('Reads and writes Excel files.'));
+});
+
+test('names the card link like its visible button', () => {
+  const link = renderProjects([project()]).match(/<h3[^>]*><a[^>]*>(.*?)<\/a>/)[1].replace(/<[^>]+>/g, '');
+  assert.equal(link, 'exceljs, View on GitHub');
 });
 
 test('escapes text from GitHub', () => {
@@ -62,6 +68,19 @@ test('shows no label for a normal project', () => {
   assert.ok(!renderProjects([project()]).includes('project-label'));
 });
 
+test('links to the VS Code Marketplace only when there is an address', () => {
+  const html = renderProjects([project({ marketplace: 'https://marketplace.visualstudio.com/items?a=1&b=2' })]);
+  assert.ok(html.includes('href="https://marketplace.visualstudio.com/items?a=1&amp;b=2"'));
+  assert.ok(html.includes('VS Code Marketplace'));
+  assert.ok(!renderProjects([project()]).includes('Marketplace'));
+});
+
+test('shows the product name of a project that has one', () => {
+  const html = renderProjects([project({ name: 'vscode-aitoolbelt' }), project()]);
+  assert.ok(html.includes('>AI ToolBelt<span'));
+  assert.ok(html.includes('>exceljs<span'));
+});
+
 test('leaves out the text element when there is no description', () => {
   assert.ok(!renderProjects([project({ description: '' })]).includes('project-text'));
 });
@@ -85,9 +104,13 @@ test('the real template has the agreed copy and loads nothing from other servers
   const template = await readFile(new URL('../site/template.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../site/styles.css', import.meta.url), 'utf8');
   const text = template.replace(/<[^>]+>/g, '');
-  assert.ok(text.includes('We maintain forks of software that people still use.'));
-  assert.ok(text.includes('AI agents write our changes.'));
-  assert.ok(text.includes('Know a project that needs a fix? Tell us.'));
+  assert.ok(text.includes('We build new tools and fix old ones.'));
+  assert.ok(text.includes('AI agents write our code. We take over packages that people still use but nobody maintains.'));
+  assert.ok(text.includes('Know a project that needs a fix, or a tool that is missing? Tell us.'));
+  assert.ok(text.includes('In exceljs, we fixed the high and critical findings of npm audit.'));
+  assert.ok(text.includes('It runs Claude Code, opencode and pi in Docker, inside VS Code.'));
+  assert.ok(text.includes('In forks, AI agents write our changes. In our own tools, they write the code.'));
+  assert.ok(text.includes('Our first one is exceljs. We plan to maintain each fork for the long term.'));
   // Safari drops the list role from lists without bullets.
   assert.match(template, /<ul class="projects" role="list">/);
   assert.doesNotMatch(template, /<script|[–—]/);
