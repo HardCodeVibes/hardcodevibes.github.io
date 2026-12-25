@@ -6,6 +6,8 @@ The website of HardCodeVibes: https://hardcodevibes.github.io
 
 The list is built from the public repositories of the HardCodeVibes organization. The short text of a project is its description on GitHub, so change it there. Repositories that are not projects are left out with `EXCLUDE` in `scripts/build.mjs`.
 
+Color and icon of a card come from the project name, in `scripts/look.mjs`. To give a project its own icon, add it to `ICONS` there.
+
 ## Build
 
 You need Node.js 24 or newer. There is nothing to install.

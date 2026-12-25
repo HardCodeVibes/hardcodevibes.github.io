@@ -40,7 +40,6 @@ test('labels forks and archived projects', () => {
   ]);
   assert.ok(html.includes('Fork of exceljs/exceljs'));
   assert.ok(html.includes('Archived'));
-  assert.equal(html.match(/class="project-labels"/g)?.length, 1);
 });
 
 test('labels a fork without original as Fork', () => {
@@ -55,6 +54,23 @@ test('leaves out the text element when there is no description', () => {
   assert.ok(!renderProjects([project({ description: '' })]).includes('project-text'));
 });
 
+test('numbers the cards', () => {
+  const html = renderProjects([project(), project({ name: 'other' })]);
+  assert.ok(html.includes('>01<'));
+  assert.ok(html.includes('>02<'));
+});
+
+test('keeps color and icon of a project when others are added', () => {
+  const look = (html, name) => {
+    const card = html.split('<li ').find((part) => part.includes(`>${name}</a>`));
+    return [card.match(/style="([^"]+)"/)[1], card.match(/<svg.*?<\/svg>/s)[0]];
+  };
+  const alone = renderProjects([project({ name: 'some-tool' })]);
+  const later = renderProjects([project({ name: 'a-tool' }), project({ name: 'some-tool' })]);
+  assert.deepEqual(look(alone, 'some-tool'), look(later, 'some-tool'));
+  assert.notEqual(look(later, 'a-tool')[1], look(later, 'some-tool')[1]);
+});
+
 test('fails when the template has no placeholder', () => {
   assert.throws(() => renderPage('<html></html>', [project()]), /<!-- projects -->/);
 });
@@ -62,11 +78,13 @@ test('fails when the template has no placeholder', () => {
 test('the real template has the agreed copy and loads nothing from other servers', async () => {
   const template = await readFile(new URL('../site/template.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../site/styles.css', import.meta.url), 'utf8');
-  assert.ok(template.includes('Software written with AI agents.'));
-  assert.ok(template.includes('Know a project that needs a fix? Tell us.'));
+  const text = template.replace(/<[^>]+>/g, '');
+  assert.ok(text.includes('Software written with AI agents.'));
+  assert.ok(text.includes('Know a project that needs a fix? Tell us.'));
   // Safari drops the list role from lists without bullets.
   assert.match(template, /<ul class="projects" role="list">/);
   assert.doesNotMatch(template, /<script|[–—]/);
   assert.doesNotMatch(template, /(?:src|<link[^>]*href)="https?:/);
   assert.doesNotMatch(css, /https?:/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
 });

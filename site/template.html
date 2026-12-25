@@ -10,7 +10,7 @@
   <meta property="og:description" content="Software written with AI agents. We build new tools and fix old ones.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hardcodevibes.github.io/">
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -18,19 +18,39 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
-    <div class="frame top-row">
-      <a class="brand" href="/">HARDCODEVIBES</a>
-      <nav aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="https://github.com/HardCodeVibes/discussions/discussions">Discussions</a>
-        <a href="https://github.com/HardCodeVibes">GitHub</a>
-      </nav>
-    </div>
+    <a class="top-mark" href="/" aria-label="HardCodeVibes, start page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v7l6-3V3h6v18h-6v-7l-6 3v4H3z"/></svg></a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/HardCodeVibes/discussions/discussions">Discussions</a>
+      <a class="top-main" href="https://github.com/HardCodeVibes">GitHub</a>
+    </nav>
   </header>
 
+  <div class="ruler" aria-hidden="true"></div>
+
   <main id="main">
-    <section class="frame hero">
-      <h1>Software written with AI agents.</h1>
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <svg class="spiral" viewBox="-700 -700 1400 1400">
+          <defs><path id="arm" pathLength="100" d="M0 0A13 13 0 0 1 26 0A16.8 16.8 0 0 1 -7.6 0A21.6 21.6 0 0 1 35.6 0A27.9 27.9 0 0 1 -20.2 0A36 36 0 0 1 51.8 0A46.4 46.4 0 0 1 -41 0A59.9 59.9 0 0 1 78.8 0A77.3 77.3 0 0 1 -75.8 0A99.7 99.7 0 0 1 123.6 0A128.6 128.6 0 0 1 -133.6 0A165.9 165.9 0 0 1 198.2 0A214 214 0 0 1 -229.8 0A276.1 276.1 0 0 1 322.4 0A356.1 356.1 0 0 1 -389.8 0A459.4 459.4 0 0 1 529 0A592.6 592.6 0 0 1 -656.2 0A764.5 764.5 0 0 1 872.8 0"/></defs>
+          <use href="#arm"/>
+          <use href="#arm" transform="rotate(72)"/>
+          <use href="#arm" transform="rotate(144)"/>
+          <use href="#arm" transform="rotate(216)"/>
+          <use href="#arm" transform="rotate(288)"/>
+          <use class="glow glow-1" href="#arm"/>
+          <use class="glow glow-2" href="#arm" transform="rotate(144)"/>
+          <use class="glow glow-3" href="#arm" transform="rotate(216)"/>
+        </svg>
+        <div class="tile float float-1" style="--color:#1fb0cc"><svg viewBox="0 0 64 64"><path fill="#101014" d="M9 13h46v38H9z"/><path fill="none" stroke="#f2f1ee" stroke-width="4" d="m17 24 8 8-8 8M30 41h14"/></svg></div>
+        <div class="tile float float-2" style="--color:#f2674a"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="37" rx="11" ry="15" fill="#f2f1ee" stroke="#101014" stroke-width="4"/><path fill="none" stroke="#101014" stroke-width="4" d="M32 23v29M22 31l-10-6M21 39H9M23 46l-9 7M42 31l10-6M43 39h12M41 46l9 7M27 23l-5-10M37 23l5-10"/></svg></div>
+        <div class="tile float float-3" style="--color:#f5a623"><svg viewBox="0 0 64 64"><path fill="#f2f1ee" stroke="#101014" stroke-width="4" stroke-linejoin="round" d="M50 14 41 23l-6-1-1-6 9-9a14 14 0 0 0-18 18L9 41a6.5 6.5 0 0 0 0 9l4 4a6.5 6.5 0 0 0 9 0l16-16a14 14 0 0 0 18-18z"/></svg></div>
+        <div class="tile float float-4" style="--color:#9b72ff"><svg viewBox="0 0 64 64"><path fill="none" stroke="#101014" stroke-width="4" d="M20 20v24M44 26c0 12-24 6-24 18"/><g fill="#f2f1ee" stroke="#101014" stroke-width="4"><circle cx="20" cy="15" r="6"/><circle cx="20" cy="49" r="6"/><circle cx="44" cy="20" r="6"/></g></svg></div>
+        <div class="tile float float-5" style="--color:#00d68f"><svg viewBox="0 0 64 64"><path fill="#f2f1ee" stroke="#101014" stroke-width="4" stroke-linejoin="round" d="m32 8 21 7v15c0 13-9 21-21 26-12-5-21-13-21-26V15z"/><path fill="none" stroke="#101014" stroke-width="4" d="m22 32 7 7 13-14"/></svg></div>
+        <div class="tile float float-6" style="--color:#f0569a"><svg viewBox="0 0 64 64"><path fill="none" stroke="#101014" stroke-width="4" stroke-width="5" d="M25 12c-8 0-7 4-7 10s-2 10-7 10c5 0 7 4 7 10s-1 10 7 10M39 12c8 0 7 4 7 10s2 10 7 10c-5 0-7 4-7 10s1 10-7 10"/></svg></div>
+      </div>
+      <h1>HardCodeVibes</h1>
+      <p class="tagline">Software written with <span class="accent">AI agents</span>.</p>
       <p class="lead">We build new tools and fix old ones. The code is written with Claude Code, Codex, OpenCode, pi and others.</p>
       <p class="buttons">
         <a class="button button-main" href="#projects">See projects</a>
@@ -42,15 +62,15 @@
       <h2 class="bar" id="what-we-do-title"><span class="number">01 /</span> What we do</h2>
       <dl class="topics">
         <div>
-          <dt>New software</dt>
+          <dt><div class="topic-top" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>01</span></div>New software</dt>
           <dd>Tools we build from scratch.</dd>
         </div>
         <div>
-          <dt>Fixes</dt>
+          <dt><div class="topic-top" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L19 7"/></svg><span>02</span></div>Fixes</dt>
           <dd>Security holes and bugs in existing software.</dd>
         </div>
         <div>
-          <dt>Old projects</dt>
+          <dt><div class="topic-top" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><span>03</span></div>Old projects</dt>
           <dd>Software that people still use, but nobody maintains.</dd>
         </div>
       </dl>
@@ -58,15 +78,18 @@
 
     <section class="frame" id="projects" aria-labelledby="projects-title">
       <h2 class="bar" id="projects-title"><span class="number">02 /</span> Projects</h2>
-      <ul class="projects" role="list">
+      <div class="shelf">
+        <ul class="projects" role="list">
 <!-- projects -->
-      </ul>
+        </ul>
+        <div class="shelf-rest" aria-hidden="true"></div>
+      </div>
     </section>
 
     <section class="frame" id="talk" aria-labelledby="talk-title">
       <h2 class="bar" id="talk-title"><span class="number">03 /</span> Talk to us</h2>
       <div class="talk">
-        <p class="big">Know a project that needs a fix? Tell us.</p>
+        <p class="big">Know a project that needs a <span class="accent">fix</span>? Tell us.</p>
         <p class="buttons">
           <a class="button button-main" href="https://github.com/HardCodeVibes/discussions/discussions">Discussions</a>
         </p>

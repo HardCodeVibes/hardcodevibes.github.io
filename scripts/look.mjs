@@ -1,0 +1,57 @@
+// Gives every project its own color and icon, based only on its name.
+// New projects need no manual work, and a project never changes its look.
+
+const COLORS = [
+  '#2d81ff',
+  '#f2674a',
+  '#9b72ff',
+  '#f5a623',
+  '#00d68f',
+  '#f0569a',
+  '#1fb0cc',
+  '#8cc21f',
+];
+
+// Hand-drawn icons for projects that have one. All others get a pattern.
+const ICONS = {
+  exceljs: {
+    color: '#1fae62',
+    svg: '<path fill="#f2f1ee" d="M12 9h30l10 10v36H12z"/><path fill="none" stroke="#101014" stroke-width="3" d="M12 9h30l10 10v36H12zM42 9v10h10M19 28h26v20H19zM19 35h26M19 41.5h26M28 28v20M37 28v20"/><path fill="#101014" d="M28 35h9v6.5h-9z"/>',
+  },
+};
+
+// FNV-1a with a final mix, so that similar names look different.
+function hash(text) {
+  let value = 0x811c9dc5;
+  for (const char of text) {
+    value = Math.imul(value ^ char.codePointAt(0), 0x01000193);
+  }
+  value = Math.imul(value ^ (value >>> 15), 0x2c1b3c6d);
+  value = Math.imul(value ^ (value >>> 12), 0x297a2d39);
+  return (value ^ (value >>> 15)) >>> 0;
+}
+
+// A mirrored 5x5 pattern: 15 bits decide the left half and the middle column.
+function pattern(seed) {
+  let path = '';
+  for (let bit = 0; bit < 15; bit += 1) {
+    if (!((seed >>> bit) & 1)) continue;
+    const column = bit % 3;
+    const y = 12 + Math.floor(bit / 3) * 8;
+    for (const x of new Set([12 + column * 8, 44 - column * 8])) {
+      path += `M${x} ${y}h8v8h-8z`;
+    }
+  }
+  return `<path fill="#101014" d="${path || 'M20 20h24v24h-24z'}"/>`;
+}
+
+/** @returns {{ color: string, angle: number, svg: string }} */
+export function lookOf(name) {
+  const seed = hash(name.toLowerCase());
+  const own = Object.hasOwn(ICONS, name) ? ICONS[name] : null;
+  return {
+    color: own?.color ?? COLORS[seed % COLORS.length],
+    angle: (seed >>> 8) % 180,
+    svg: `<svg viewBox="0 0 64 64" aria-hidden="true">${own?.svg ?? pattern(seed >>> 16)}</svg>`,
+  };
+}

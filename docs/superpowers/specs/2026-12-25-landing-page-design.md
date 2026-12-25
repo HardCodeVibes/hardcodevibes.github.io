@@ -52,6 +52,8 @@ HardCodeVibes veröffentlicht Software und Fixes, die mit KI-Agenten entstanden 
 - dünne Linien, nummerierte Abschnitte, eckige Buttons, große Überschriften
 - funktioniert auf dem Handy und mit der Tastatur, mit gut lesbarem Kontrast
 
+**Überarbeitet am 2026-12-25, vom Nutzer freigegeben:** Der erste Entwurf war zu weit weg von ArtCraft. Jetzt: zentrierter Einstieg mit breitem Schriftzug, Spirallinien und Icon-Kacheln, Projekte als Karten mit Nummer, Farbe, Icon und Labels, breite Archivo-Variante, Lineal am Rand, Kopfleiste mit Feldern, dezente Bewegung (aus bei `prefers-reduced-motion`). Farbe und Icon ergeben sich aus dem Projektnamen, eigene Icons stehen in `scripts/look.mjs`.
+
 ## Projektliste
 
 - Quelle: alle öffentlichen Repos der Organisation, über alle Ergebnisseiten, nach Name sortiert
