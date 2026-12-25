@@ -24,6 +24,7 @@ await mkdir(path('dist'), { recursive: true });
 await writeFile(path('dist/index.html'), html);
 await cp(path('site/styles.css'), path('dist/styles.css'));
 await cp(path('site/icon.svg'), path('dist/icon.svg'));
+await cp(path('site/preview.png'), path('dist/preview.png'));
 await cp(path('site/fonts'), path('dist/fonts'), { recursive: true });
 
 console.log(`Built dist/ with ${projects.length} project(s)`);

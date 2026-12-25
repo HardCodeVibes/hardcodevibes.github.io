@@ -9,10 +9,11 @@ const PAGE_SIZE = 100;
  * @property {boolean} fork
  * @property {string | null} forkOf "owner/name" of the original, null if unknown
  * @property {boolean} archived
+ * @property {string[]} topics
  */
 
 /**
- * Reads all public repositories of an organization, sorted by name.
+ * Reads all public repositories of an organization, sorted by name, archived ones last.
  * Throws on any API error, so that a broken list never gets published.
  *
  * @returns {Promise<Project[]>}
@@ -50,7 +51,11 @@ export async function fetchProjects({
   const excluded = new Set(exclude.map((name) => name.toLowerCase()));
   const listed = repos
     .filter((repo) => !excluded.has(repo.name.toLowerCase()))
-    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+    .sort(
+      (a, b) =>
+        Number(Boolean(a.archived)) - Number(Boolean(b.archived)) ||
+        a.name.localeCompare(b.name, 'en'),
+    );
 
   if (listed.length === 0) {
     throw new Error(`No projects found for ${org}`);
@@ -70,6 +75,7 @@ export async function fetchProjects({
       fork: repo.fork,
       forkOf: details?.parent?.full_name ?? null,
       archived: repo.archived,
+      topics: repo.topics ?? [],
     });
   }
   return projects;

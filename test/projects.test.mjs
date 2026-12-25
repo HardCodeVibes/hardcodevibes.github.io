@@ -69,6 +69,7 @@ test('adds the original name to forks', async () => {
       fork: true,
       forkOf: 'exceljs/exceljs',
       archived: false,
+      topics: [],
     },
   ]);
 });

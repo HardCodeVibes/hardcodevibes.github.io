@@ -45,13 +45,15 @@ function pattern(seed) {
   return `<path fill="#101014" d="${path || 'M20 20h24v24h-24z'}"/>`;
 }
 
-/** @returns {{ color: string, angle: number, svg: string }} */
+/** @returns {{ color: string, angle: number, rings: { x: number, y: number, gap: number }, svg: string }} */
 export function lookOf(name) {
   const seed = hash(name.toLowerCase());
   const own = Object.hasOwn(ICONS, name) ? ICONS[name] : null;
   return {
     color: own?.color ?? COLORS[seed % COLORS.length],
     angle: (seed >>> 8) % 180,
+    // Center (in percent) and distance (in rem) of the rings on the cover
+    rings: { x: (seed >>> 4) % 101, y: seed & 1 ? 120 : -20, gap: 1 + ((seed >>> 12) % 5) / 4 },
     svg: `<svg viewBox="0 0 64 64" aria-hidden="true">${own?.svg ?? pattern(seed >>> 16)}</svg>`,
   };
 }

@@ -4,9 +4,11 @@ The website of HardCodeVibes: https://hardcodevibes.github.io
 
 ## Project list
 
-The list is built from the public repositories of the HardCodeVibes organization. The short text of a project is its description on GitHub, so change it there. Repositories that are not projects are left out with `EXCLUDE` in `scripts/build.mjs`.
+The list is built from the public repositories of the HardCodeVibes organization. The short text of a project is its description on GitHub, so change it there. Say what the project does and, for a fork, what is different from the original. Repositories that are not projects are left out with `EXCLUDE` in `scripts/build.mjs`.
 
 Color and icon of a card come from the project name, in `scripts/look.mjs`. To give a project its own icon, add it to `ICONS` there.
+
+Archived projects come last. To show which part of "What we do" a project belongs to, give its repository one of these GitHub topics: `old-project`, `fix` or `new-software`.
 
 ## Build
 

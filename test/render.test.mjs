@@ -42,6 +42,24 @@ test('labels forks and archived projects', () => {
   assert.ok(html.includes('Archived'));
 });
 
+test('marks archived projects', () => {
+  assert.ok(renderProjects([project({ archived: true })]).includes('project-archived'));
+  assert.ok(!renderProjects([project()]).includes('project-archived'));
+});
+
+test('shows the kind of a project from its GitHub topic', () => {
+  const html = renderProjects([project({ topics: ['excel', 'old-project'] })]);
+  assert.ok(html.includes('>Old project<'));
+  assert.ok(!html.includes('>excel<'));
+});
+
+test('shows the number of projects only for a longer list', () => {
+  const page = (count) =>
+    renderPage('<!-- count --><!-- projects -->', Array.from({ length: count }, () => project()));
+  assert.ok(page(4).includes('(4)'));
+  assert.ok(!page(1).includes('(1)'));
+});
+
 test('labels a fork without original as Fork', () => {
   assert.ok(renderProjects([project({ fork: true })]).includes('>Fork<'));
 });
@@ -62,7 +80,7 @@ test('numbers the cards', () => {
 
 test('keeps color and icon of a project when others are added', () => {
   const look = (html, name) => {
-    const card = html.split('<li ').find((part) => part.includes(`>${name}</a>`));
+    const card = html.split('<li ').find((part) => part.includes(`>${name}<span`));
     return [card.match(/style="([^"]+)"/)[1], card.match(/<svg.*?<\/svg>/s)[0]];
   };
   const alone = renderProjects([project({ name: 'some-tool' })]);

@@ -54,6 +54,8 @@ HardCodeVibes veröffentlicht Software und Fixes, die mit KI-Agenten entstanden 
 
 **Überarbeitet am 2026-12-25, vom Nutzer freigegeben:** Der erste Entwurf war zu weit weg von ArtCraft. Jetzt: zentrierter Einstieg mit breitem Schriftzug, Spirallinien und Icon-Kacheln, Projekte als Karten mit Nummer, Farbe, Icon und Labels, breite Archivo-Variante, Lineal am Rand, Kopfleiste mit Feldern, dezente Bewegung (aus bei `prefers-reduced-motion`). Farbe und Icon ergeben sich aus dem Projektnamen, eigene Icons stehen in `scripts/look.mjs`.
 
+**Ergänzt am 2026-12-25 nach der Design-Kritik:** Der Stil nach ArtCraft bleibt. Neu ist das Logo, ein Reparatur-Anhänger mit H. Alte Projekte und Fixes stehen vor neuer Software, der Button heißt "Suggest a project", ein einzelnes Projekt füllt die ganze Reihe, die Bewegung endet nach fünf Sekunden, und es gibt ein Vorschaubild für geteilte Links.
+
 ## Projektliste
 
 - Quelle: alle öffentlichen Repos der Organisation, über alle Ergebnisseiten, nach Name sortiert
