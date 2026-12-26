@@ -116,7 +116,7 @@ a {
 
 /* Small mono text: navigation, section bars, labels, buttons */
 nav,
-.bar,
+.number,
 .button,
 .project-label,
 .project-more,
@@ -129,6 +129,7 @@ nav,
 
 /* Wide display type */
 h1,
+.bar,
 .tagline,
 .big,
 dt,
@@ -397,7 +398,7 @@ nav .top-main:hover {
   align-items: center;
   justify-content: center;
   /* Leaves room for the bar, the cover and the name of the first projects */
-  min-height: min(calc(100svh - var(--bar) - 14rem), 50rem);
+  min-height: min(calc(100svh - var(--bar) - 16.5rem), 50rem);
   padding: 5.5rem var(--pad) 2.5rem;
   /* Not hidden: that would make the hero a scroll container and stop --title */
   overflow: clip;
@@ -549,9 +550,10 @@ h1 {
 
 .bar {
   position: relative;
-  padding: 0.75rem var(--pad);
+  padding: 1.5rem var(--pad);
   border-bottom: 1px solid var(--line);
-  font-weight: 500;
+  text-wrap: balance;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .bar::before {
@@ -578,8 +580,25 @@ h1 {
   content: "";
 }
 
+/* No room for the crosses next to the frame */
+@media (max-width: 82rem) {
+  .bar::after {
+    content: none;
+  }
+}
+
 .number {
+  margin-right: 0.5rem;
+  vertical-align: middle;
   color: var(--muted);
+  font-stretch: 100%;
+  font-weight: 500;
+}
+
+@media (max-width: 45rem) {
+  .number {
+    display: none;
+  }
 }
 
 /* What we do */
