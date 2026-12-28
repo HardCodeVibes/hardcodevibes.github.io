@@ -24,6 +24,11 @@ const ICONS = {
     color: '#2d81ff',
     svg: '<path fill="#f2f1ee" stroke="#101014" stroke-width="3" stroke-linejoin="round" d="M18 8h8v12h-8zM38 31V21a7.5 7.5 0 0 1-3-12v6h10V9a7.5 7.5 0 0 1-3 12v10z"/><path fill="none" stroke="#101014" stroke-width="3" d="M22 20v11"/><path fill="#101014" d="M4 29h56v9H4z"/><path fill="#f2f1ee" stroke="#101014" stroke-width="3" stroke-linejoin="round" d="M13 31h38v19a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5z"/><path fill="none" stroke="#101014" stroke-width="3" d="m28 37-6 6 6 6M36 37l6 6-6 6"/>',
   },
+  'es-builder': {
+    title: 'EmuStation Builder',
+    color: '#e5484d',
+    svg: '<path fill="#f2f1ee" stroke="#101014" stroke-width="3" stroke-linejoin="round" d="M13 7h26l12 12v38H13z"/><path fill="#101014" d="M19 13h4v7h-4zM26 13h4v7h-4zM33 13h4v7h-4zM18 28h28v21H18z"/><path fill="#f2f1ee" d="M24 33h4v3.5h3.5v4H28V44h-4v-3.5h-3.5v-4H24z"/><circle cx="36" cy="41.5" r="3" fill="#e5484d"/><circle cx="41" cy="35" r="3" fill="#e5484d"/>',
+  },
 };
 
 // FNV-1a with a final mix, so that similar names look different.

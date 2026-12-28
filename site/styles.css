@@ -233,6 +233,7 @@ nav a:hover {
 
 /* Links in running text */
 .project-store .external::after,
+.topics .external::after,
 .note .external::after {
   margin-left: 0.25em;
 }

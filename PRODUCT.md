@@ -33,7 +33,7 @@ HardCodeVibes builds new tools and picks up software that people still use but n
 - The page must work without JavaScript. No tracking, no cookies, no requests to other servers for fonts.
 - A project whose GitHub homepage is its page in the VS Code Marketplace gets a link to it. Other homepages are not shown.
 - The card of a project with its own GitHub Pages site opens that site and has a small link to GitHub. All other cards open the repository.
-- Today there are two projects: exceljs, a fork of exceljs/exceljs, and vscode-aitoolbelt (AI ToolBelt), our first own tool. The list must also work with many projects, long names and missing descriptions.
+- Today the list shows five repositories: our own tools vscode-aitoolbelt (AI ToolBelt) and es-builder (EmuStation Builder), exceljs, a maintained fork of exceljs/exceljs, ai-marketplace, and awesome-vscode, only a fork. The list must also work with many projects, long names and missing descriptions.
 - Undecided: whether the site needs an Impressum.
 
 ## Brand Commitments
@@ -47,6 +47,7 @@ HardCodeVibes builds new tools and picks up software that people still use but n
 
 - exceljs fork, version 5.0.0-rc0: high and critical npm audit findings fixed, all dependencies pinned to exact versions.
 - AI ToolBelt, version 1.0.0: a VS Code extension in the VS Code Marketplace, MIT license. It runs Claude Code, opencode and pi in Docker.
+- EmuStation Builder: builds an EmulationStation image for the Raspberry Pi 4, with a web UI, AGPL-3.0 license. The owner ran it on a real Raspberry Pi 4: the boot, starting games, Bluetooth and Wi-Fi work.
 - Not available, do not invent: users, download numbers, testimonials, a claim that a human reviews every change, claims such as "secure" or "production ready".
 
 ## Product Principles

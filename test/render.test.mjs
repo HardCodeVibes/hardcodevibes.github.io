@@ -128,7 +128,8 @@ test('the real template has the agreed copy and loads nothing from other servers
   assert.ok(text.includes('AI agents write our code. We take over packages that people still use but nobody maintains.'));
   assert.ok(text.includes('Know a project that needs a fix, or a tool that is missing? Tell us.'));
   assert.ok(text.includes('In exceljs, we fixed the high and critical findings of npm audit.'));
-  assert.ok(text.includes('It runs Claude Code, opencode and pi in Docker, inside VS Code.'));
+  assert.ok(text.includes('AI ToolBelt runs Claude Code, opencode and pi in Docker, inside VS Code.'));
+  assert.ok(text.includes('EmuStation Builder makes a retro gaming image for the Raspberry Pi 4.'));
   assert.ok(text.includes('In forks, AI agents write our changes. In our own tools, they write the code.'));
   assert.ok(text.includes('Our first one is exceljs. We plan to maintain each fork for the long term.'));
   // Safari drops the list role from lists without bullets.
@@ -137,4 +138,13 @@ test('the real template has the agreed copy and loads nothing from other servers
   assert.doesNotMatch(template, /(?:src|<link[^>]*href)="https?:/);
   assert.doesNotMatch(css, /https?:/);
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+test('shows es-builder with its product name, icon and color', () => {
+  const html = renderProjects([
+    project({ name: 'es-builder', page: 'https://hardcodevibes.github.io/es-builder/' }),
+  ]);
+  assert.ok(html.includes('>EmuStation Builder<span'));
+  assert.ok(html.includes('--color:#e5484d'));
+  assert.ok(html.includes('href="https://hardcodevibes.github.io/es-builder/"'));
 });
