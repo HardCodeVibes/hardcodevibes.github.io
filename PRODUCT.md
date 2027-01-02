@@ -33,7 +33,7 @@ HardCodeVibes builds new tools and picks up software that people still use but n
 - The page must work without JavaScript. No tracking, no cookies, no requests to other servers for fonts.
 - A project whose GitHub homepage is its page in the VS Code Marketplace gets a link to it. Other homepages are not shown.
 - The card of a project with its own GitHub Pages site opens that site and has a small link to GitHub. All other cards open the repository.
-- Today the list shows five repositories: our own tools vscode-aitoolbelt (AI ToolBelt) and es-builder (EmuStation Builder), exceljs, a maintained fork of exceljs/exceljs, ai-marketplace, and awesome-vscode, only a fork. The list must also work with many projects, long names and missing descriptions.
+- Today the list shows four repositories: our own tools vscode-aitoolbelt (AI ToolBelt) and es-builder (EmuStation Builder), exceljs, a maintained fork of exceljs/exceljs, and ai-marketplace. The fork awesome-vscode is not a project and is left out. The list must also work with many projects, long names and missing descriptions.
 - Undecided: whether the site needs an Impressum.
 
 ## Brand Commitments

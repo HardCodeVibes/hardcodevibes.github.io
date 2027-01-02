@@ -7,7 +7,7 @@ import { renderPage } from './render.mjs';
 const ORG = 'HardCodeVibes';
 
 // Repositories that are not projects. Everything else public gets listed.
-const EXCLUDE = ['.github', 'discussions', 'hardcodevibes.github.io'];
+const EXCLUDE = ['.github', 'awesome-vscode', 'discussions', 'hardcodevibes.github.io'];
 
 const path = (relative) => fileURLToPath(new URL(`../${relative}`, import.meta.url));
 
